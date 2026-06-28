@@ -33,11 +33,4 @@ global using JThread = nint;
 global using JThreadGroup = nint;
 global using JLocation = long;
 global using JRawMonitorID = nint;
-#if WINDOWS
-global using JNICall = System.Runtime.CompilerServices.CallConvStdcall;
-#elif LINUX
-global using JNICall = System.Runtime.CompilerServices.CallConvCdecl;
-#else
-#error Unsupported platform
-#endif
 #endregion

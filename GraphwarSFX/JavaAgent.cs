@@ -42,12 +42,12 @@ public static unsafe class JavaAgent
 		return false;
 	}
 
-	[UnmanagedCallersOnly(CallConvs = [typeof(JNICall)], EntryPoint = "Agent_OnLoad")]
+	[UnmanagedCallersOnly(EntryPoint = "Agent_OnLoad")]
 	public static JInt OnLoad(JavaVM* vm, byte* options, void* reserved)
 	{
 		return StartCore(vm, options, reserved);
 	}
-	[UnmanagedCallersOnly(CallConvs = [typeof(JNICall)], EntryPoint = "Agent_OnAttach")]
+	[UnmanagedCallersOnly(EntryPoint = "Agent_OnAttach")]
 	public static JInt OnAttach(JavaVM* vm, byte* options, void* reserved)
 	{
 		return StartCore(vm, options, reserved);
@@ -92,7 +92,7 @@ public static unsafe class JavaAgent
 		return (JInt)JNIResult.OK;
 	}
 
-	[UnmanagedCallersOnly(EntryPoint = "OnBreakpoint", CallConvs = [typeof(JNICall)])]
+	[UnmanagedCallersOnly(EntryPoint = "OnBreakpoint")]
 	private static void OnBreakpoint(JVMTIEnv* jvmtiEnv, JNIEnv* jniEnv, JThread thread, JMethodID methodID, JLocation location)
 	{
 		GraphwarSFXService service = GraphwarSFXService.Instance;
@@ -152,7 +152,7 @@ public static unsafe class JavaAgent
 	End:
 		jvmtiEnv->Functions->Deallocate(jvmtiEnv, methodName);
 	}
-	[UnmanagedCallersOnly(EntryPoint = "OnClassPrepare", CallConvs = [typeof(JNICall)])]
+	[UnmanagedCallersOnly(EntryPoint = "OnClassPrepare")]
 	private static void OnClassPrepare(JVMTIEnv* jvmtiEnv, JNIEnv* jniEnv, JThread thread, JClass @class)
 	{
 		GraphwarSFXService service = GraphwarSFXService.Instance;

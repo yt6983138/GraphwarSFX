@@ -13,24 +13,11 @@
 
 		<AssemblyVersion>0.1.0</AssemblyVersion>
 	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-		<!-- TODO: maybe i should make this extract from host system -->
-		<DefineConstants>WINDOWS</DefineConstants>
-	</PropertyGroup>
+	
 	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
 		<OptimizationPreference>size</OptimizationPreference>
 	</PropertyGroup>
 	
-	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('win'))">
-		<DefineConstants>WINDOWS</DefineConstants>
-	</PropertyGroup>
-	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
-		<DefineConstants>LINUX</DefineConstants>
-	</PropertyGroup>
-	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('macos'))">
-		<DefineConstants>MACOS</DefineConstants>
-	</PropertyGroup>
 	<ItemGroup>
 	  <PackageReference Include="SoundFlow" Version="1.4.1" />
 	</ItemGroup>

@@ -59,9 +59,9 @@ public unsafe struct JNIInvokeInterface
 	private void* _reserved1;
 	private void* _reserved2;
 
-	public delegate* unmanaged[Stdcall]<JavaVM*, JInt> DestroyJavaVM;
-	public delegate* unmanaged[Stdcall]<JavaVM*, void**, void*, JInt> AttachCurrentThread;
-	public delegate* unmanaged[Stdcall]<JavaVM*, JInt> DetachCurrentThread;
-	public delegate* unmanaged[Stdcall]<JavaVM*, void**, JInt, JInt> GetEnv;
-	public delegate* unmanaged[Stdcall]<JavaVM*, void**, void*, JInt> AttachCurrentThreadAsDaemon;
+	public delegate* unmanaged<JavaVM*, JInt> DestroyJavaVM;
+	public delegate* unmanaged<JavaVM*, void**, void*, JInt> AttachCurrentThread;
+	public delegate* unmanaged<JavaVM*, JInt> DetachCurrentThread;
+	public delegate* unmanaged<JavaVM*, void**, JInt, JInt> GetEnv;
+	public delegate* unmanaged<JavaVM*, void**, void*, JInt> AttachCurrentThreadAsDaemon;
 }

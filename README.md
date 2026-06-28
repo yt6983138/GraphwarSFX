@@ -29,4 +29,4 @@ A java agent that can be used to add sound effects to your Graphwar game.
 # Internals
 This uses java agent and AOT compilation to hook into the game and play sound effects. The code is written in C# and uses the `SoundFlow` library to play audios.
 
-In theory it should be cross platfrom but it isn't now because I haven't figured out how to specify a custom calling convention in unmanaged delegate pointers.
+In theory it should be cross platfrom but I never tested it on Linux or MacOS. If you want to test it, please let me know if it works.
